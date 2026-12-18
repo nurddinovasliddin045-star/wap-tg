@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="top">
+                <button class="menu">☰</button>
+                <input type="text" id="search" placeholder="Search">
+            </div>
+
+            <div class="tabs">
+                <button class="active">All chats</button>
+                <button>Personal</button>
+                <button>Groups</button>
+            </div>
+
+            <div class="chat-list" id="chatList">
+
+                <div class="chat active" data-name="Saved Messages">
+                    <div class="avatar saved">🔖</div>
+                    <div class="chat-info">
+                        <h4>Saved Messages</h4>
+                        <p>My saved messages</p>
+                    </div>
+                    <span class="time">12:30</span>
+                </div>
+
+                <div class="chat" data-name="Alex">
+                    <div class="avatar blue">A</div>
+                    <div class="chat-info">
+                        <h4>Alex</h4>
+                        <p>Salom, qalaysan?</p>
+                    </div>
+                    <span class="time">12:25</span>
+                </div>
+
+                <div class="chat" data-name="Programming">
+                    <div class="avatar purple">P</div>
+                    <div class="chat-info">
+                        <h4>Programming</h4>
+                        <p>New project 🔥</p>
+                    </div>
+                    <span class="time">11:40</span>
+                </div>
+
+                <div class="chat" data-name="Design Team">
+                    <div class="avatar orange">D</div>
+                    <div class="chat-info">
+                        <h4>Design Team</h4>
+                        <p>Check the design</p>
+                    </div>
+                    <span class="time">10:15</span>
+                </div>
+
+                <div class="chat" data-name="John">
+                    <div class="avatar green">J</div>
+                    <div class="chat-info">
+                        <h4>John</h4>
+                        <p>See you tomorrow!</p>
+                    </div>
+                    <span class="time">Yesterday</span>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- CHAT AREA -->
+        <main class="main">
+
+            <header class="header">
+                <div class="avatar blue" id="headerAvatar">A</div>
+                <div>
+                    <h3 id="chatTitle">Alex</h3>
+                    <p>last seen recently</p>
+                </div>
+                <div class="header-icons">
+                    <span>⌕</span>
+                    <span>⋮</span>
+                </div>
+            </header>
+
+            <section class="messages" id="messages">
+
+                <div class="date">Today</div>
+
+                <div class="message received">
+                    Salom! Qalaysan?
+                    <small>12:20</small>
+                </div>
+
+                <div class="message sent">
+                    Salom, yaxshi! O'zingchi?
+                    <small>12:22 ✓✓</small>
+                </div>
+
+                <div class="message received">
+                    Men ham yaxshiman 🔥
+                    <small>12:25</small>
+                </div>
+
+            </section>
+
+            <form class="message-input" id="messageForm">
+                <button type="button">😊</button>
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Message..."
+                    autocomplete="off"
+                >
+                <button type="button">📎</button>
+                <button type="submit" class="send">➤</button>
+            </form>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
