@@ -1,0 +1,35 @@
+
+name: Telegram Web CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    name: Run CI Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check project files
+        run: |
+          test -f index.html
+          test -f script.js
+          test -f stayl.css
+          test -f README.md
+
+      - name: Check JavaScript syntax
+        run: node --check script.js
+
+      - name: CI Success
+        run: echo "All CI checks passed!"
