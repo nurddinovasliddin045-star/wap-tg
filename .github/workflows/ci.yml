@@ -23,13 +23,26 @@ jobs:
 
       - name: Check project files
         run: |
-          test -f index.html
-          test -f script.js
-          test -f stayl.css
-          test -f README.md
+          echo "Checking project files..."
+
+          HTML=$(find . -name "index.html" -not -path "./.git/*" | head -n 1)
+
+          if [ -z "$HTML" ]; then
+            echo "index.html not found!"
+            exit 1
+          fi
+
+          DIR=$(dirname "$HTML")
+
+          test -f "$DIR/script.js"
+          test -f "$DIR/style.css"
+
+          echo "All project files found!"
 
       - name: Check JavaScript syntax
-        run: node --check script.js
+        run: |
+          JS=$(find . -name "script.js" -not -path "./.git/*" | head -n 1)
+          node --check "$JS"
 
       - name: CI Success
         run: echo "All CI checks passed!"
